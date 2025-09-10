@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Showcase - Your Signature, Your Identity</title>
+    
+    <!-- Google Fonts for Signature Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&family=Press+Start+2P&family=Bangers&family=Allura&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- html2canvas library for accurate downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --light-bg: #1e1e1e;
+            --primary-glow: #ff6a00;
+            --text-color: #e0e0e0;
+            --border-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Main Container & Sections */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+        
+        .section {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            animation-delay: 0.2s;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #aaa;
+        }
+
+        /* Step Titles */
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-glow);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* 1. Style Chooser */
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .style-card {
+            border: 2px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .style-card:hover, .style-card.active {
+            border-color: var(--primary-glow);
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* 2. Live Preview Section */
+        #live-preview-section {
+             animation-delay: 0.4s;
+        }
+        
+        #name-input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        #name-input:focus {
+            outline: none;
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        #preview-box {
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        #signature-preview {
+            font-size: 4rem;
+            transition: all 0.3s ease;
+        }
+
+        /* 3. Download & CTA Section */
+        #cta-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            animation-delay: 0.6s;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-glow);
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--primary-glow);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-glow);
+            border: 2px solid var(--primary-glow);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-glow);
+            color: var(--dark-bg);
+        }
+
+        /* Individual Signature Styles */
+        .style-neon { font-family: 'Pacifico', cursive; color: #33ddff; text-shadow: 0 0 5px #33ddff, 0 0 10px #33ddff, 0 0 20px #00aaff; }
+        .style-ink { font-family: 'Great Vibes', cursive; color: #e0e0e0; }
+        .style-glitch { font-family: 'Press Start 2P', cursive; color: #ff3366; text-shadow: 2px 2px 0px #33ccff; }
+        .style-fire { font-family: 'Bangers', cursive; color: #ffdd00; text-shadow: 0 0 5px #ff8800, 0 0 10px #ff4400; letter-spacing: 2px; }
+        .style-gold { font-family: 'Allura', cursive; color: #FFD700; text-shadow: 0 0 10px #FFD700; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="section">
+            <h1>Sign Showcase</h1>
+            <p>Your Signature, Your Identity</p>
+        </header>
+
+        <!-- Step 1: Choose Your Style -->
+        <section class="section" style="animation-delay: 0.2s;">
+            <h2 class="step-title">1. Choose Your Style</h2>
+            <div class="style-grid" id="style-selector">
+                <div class="style-card style-neon active" data-style="style-neon">Sign</div>
+                <div class="style-card style-ink" data-style="style-ink">Sign</div>
+                <div class="style-card style-glitch" data-style="style-glitch">Sign</div>
+                <div class="style-card style-fire" data-style="style-fire">Sign</div>
+                <div class="style-card style-gold" data-style="style-gold">Sign</div>
+            </div>
+        </section>
+
+        <!-- Step 2: Live Preview -->
+        <section id="live-preview-section" class="section">
+            <h2 class="step-title">2. Live Preview</h2>
+            <input type="text" id="name-input" placeholder="Type your name here..." value="Sign">
+            <div id="preview-box">
+                <span id="signature-preview" class="style-neon">Sign</span>
+            </div>
+        </section>
+
+        <!-- Step 3: Download & Join -->
+        <section id="cta-section" class="section">
+            <div>
+                 <h2 class="step-title" style="margin-bottom: 1rem;">3. Download Your Signature</h2>
+                 <button id="download-btn" class="btn btn-primary">Download as PNG</button>
+            </div>
+            <div class="cta-join">
+                 <h2 class="step-title" style="margin-bottom: 1rem;">Be part of the Movement</h2>
+                 <a href="https://twitter.com/i/communities/1808883915714933045" class="btn btn-secondary">Join The Community</a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nameInput = document.getElementById('name-input');
+            const signaturePreview = document.getElementById('signature-preview');
+            const styleSelector = document.getElementById('style-selector');
+            const styleCards = document.querySelectorAll('.style-card');
+            const downloadBtn = document.getElementById('download-btn');
+            const previewBox = document.getElementById('preview-box');
+
+            let currentStyle = 'style-neon'; // Default style
+
+            // Function to update the signature preview
+            function updateSignature() {
+                const name = nameInput.value;
+                signaturePreview.textContent = name || "Sign"; // Show placeholder if empty
+                signaturePreview.className = ''; // Clear existing styles
+                signaturePreview.classList.add(currentStyle);
+            }
+
+            // Event listener for name input
+            nameInput.addEventListener('input', updateSignature);
+
+            // Event listener for style selection
+            styleSelector.addEventListener('click', (e) => {
+                const selectedCard = e.target.closest('.style-card');
+                if (!selectedCard) return;
+
+                // Update active state
+                styleCards.forEach(card => card.classList.remove('active'));
+                selectedCard.classList.add('active');
+
+                // Update style and refresh preview
+                currentStyle = selectedCard.dataset.style;
+                updateSignature();
+            });
+            
+            // Event listener for download button
+            downloadBtn.addEventListener('click', () => {
+                // Use html2canvas to capture the preview box including all CSS effects
+                html2canvas(previewBox, {
+                    backgroundColor: '#000000', // Set background for the captured image
+                    logging: false // Disable console logs from the library
+                }).then(canvas => {
+                    // Create a link element to trigger the download
+                    const link = document.createElement('a');
+                    link.download = 'my-signature.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            });
+
+            // Initial call to set the default signature
+            updateSignature();
+        });
+    </script>
+
+</body>
+</html>
+
